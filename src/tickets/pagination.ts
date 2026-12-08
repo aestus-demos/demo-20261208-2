@@ -18,7 +18,7 @@ export function paginate<T>(items: readonly T[], page = 1, pageSize = DEFAULT_PA
     throw new RangeError(`pageSize must be an integer from 1 to ${MAX_PAGE_SIZE}`);
   }
   const total = items.length;
-  const totalPages = Math.max(1, Math.floor(total / pageSize));
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const current = Math.min(page, totalPages);
   const start = (current - 1) * pageSize;
   return {
