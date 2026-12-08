@@ -20,6 +20,12 @@ describe("paginate", () => {
     expect(page.totalPages).toBe(1);
   });
 
+  it("includes a trailing partial page", () => {
+    const page = paginate(range(25), 3, 10);
+    expect(page.totalPages).toBe(3);
+    expect(page.items).toEqual([21, 22, 23, 24, 25]);
+  });
+
   it("returns one empty page for no items", () => {
     expect(paginate([], 1, 10)).toMatchObject({ items: [], total: 0, totalPages: 1 });
   });
